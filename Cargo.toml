@@ -4,7 +4,7 @@ version = "2.0.0"
 edition = "2024"
 rust-version = "1.95"
 description = "Walk-forward evaluation of LSTM networks for gold price forecasting, in pure Rust"
-repository = "https://github.com/DanielBrisch/NeuralNetwork-GoldValue"
+repository = "https://github.com/DanielBrisch/gold-forecast"
 publish = false
 
 [[bin]]
