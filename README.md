@@ -17,7 +17,7 @@ Next-day forecasts for 2,762 trading days, from January 2016 to 28 December 2026
 | Ridge regression | 17.70 | 0.754 | −0.06 | 52.4 | 0.78 |
 | LSTM on returns, gold only | 17.73 | 0.753 | −0.20 | 51.5 | 0.63 |
 | LSTM on returns, all markets | 17.69 | 0.753 | −0.28 | 51.7 | 0.43 |
-| LSTM on price (2023 method) | 167.91 | 4.647 | −8,988 | 49.2 | < 0.001 |
+| LSTM on price (2023 method) | 167.91 | 4.647 | −8,988 | 49.2 | <&nbsp;0.001 |
 
 - **R² vs. no change** compares squared errors on daily returns. Above zero is better than "no change".
 - **p-value** comes from a Diebold-Mariano test against "no change". Only the 2023 method differs significantly, and it is worse.
