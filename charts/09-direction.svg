@@ -9,89 +9,84 @@ Share of test days, with 95% confidence interval. The line at 50% is a coin flip
 <text x="989" y="696" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="19.35483870967742" opacity="1" fill="#666666">
 Days with the right direction (%)
 </text>
-<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="468" y1="615" x2="468" y2="120"/>
-<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="587" y1="615" x2="587" y2="120"/>
-<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="706" y1="615" x2="706" y2="120"/>
-<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="826" y1="615" x2="826" y2="120"/>
-<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="945" y1="615" x2="945" y2="120"/>
-<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="1064" y1="615" x2="1064" y2="120"/>
-<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="1184" y1="615" x2="1184" y2="120"/>
-<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="1303" y1="615" x2="1303" y2="120"/>
-<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="1422" y1="615" x2="1422" y2="120"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="539" y1="615" x2="539" y2="120"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="668" y1="615" x2="668" y2="120"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="796" y1="615" x2="796" y2="120"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="925" y1="615" x2="925" y2="120"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="1054" y1="615" x2="1054" y2="120"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="1182" y1="615" x2="1182" y2="120"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="1311" y1="615" x2="1311" y2="120"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="1439" y1="615" x2="1439" y2="120"/>
 <polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="448,616 1529,616 "/>
-<text x="468" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+<text x="539" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
 47
 </text>
-<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="468,616 468,621 "/>
-<text x="587" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="539,616 539,621 "/>
+<text x="668" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
 48
 </text>
-<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="587,616 587,621 "/>
-<text x="706" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="668,616 668,621 "/>
+<text x="796" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
 49
 </text>
-<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="706,616 706,621 "/>
-<text x="826" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="796,616 796,621 "/>
+<text x="925" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
 50
 </text>
-<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="826,616 826,621 "/>
-<text x="945" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="925,616 925,621 "/>
+<text x="1054" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
 51
 </text>
-<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="945,616 945,621 "/>
-<text x="1064" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1054,616 1054,621 "/>
+<text x="1182" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
 52
 </text>
-<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1064,616 1064,621 "/>
-<text x="1184" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1182,616 1182,621 "/>
+<text x="1311" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
 53
 </text>
-<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1184,616 1184,621 "/>
-<text x="1303" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1311,616 1311,621 "/>
+<text x="1439" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
 54
 </text>
-<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1303,616 1303,621 "/>
-<text x="1422" y="626" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
-55
-</text>
-<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1422,616 1422,621 "/>
-<polyline fill="none" opacity="1" stroke="#666666" stroke-width="2" points="826,615 826,120 "/>
-<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="1026,170 1471,170 "/>
-<circle cx="1249" cy="170" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
-<text x="1249" y="154" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
-53.5%
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1439,616 1439,621 "/>
+<polyline fill="none" opacity="1" stroke="#666666" stroke-width="2" points="925,615 925,120 "/>
+<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="1132,170 1471,170 "/>
+<circle cx="1301" cy="170" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
+<text x="1301" y="154" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
+52.9%
 </text>
 <text x="428" y="170" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="20.967741935483872" opacity="1" fill="#191919">
 Average drift
 </text>
-<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="891,269 1337,269 "/>
-<circle cx="1114" cy="269" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
-<text x="1114" y="253" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
-52.4%
+<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="1022,269 1361,269 "/>
+<circle cx="1191" cy="269" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
+<text x="1191" y="253" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
+52.1%
 </text>
 <text x="428" y="269" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="20.967741935483872" opacity="1" fill="#191919">
 Ridge regression
 </text>
-<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="505,368 951,368 "/>
-<circle cx="728" cy="368" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
-<text x="728" y="352" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
-49.2%
+<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="505,368 845,368 "/>
+<circle cx="675" cy="368" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
+<text x="675" y="352" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
+48.1%
 </text>
 <text x="428" y="368" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="20.967741935483872" opacity="1" fill="#191919">
 LSTM on price (2023 method)
 </text>
-<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="787,467 1233,467 "/>
-<circle cx="1010" cy="467" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
-<text x="1010" y="451" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
-51.5%
+<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="926,467 1265,467 "/>
+<circle cx="1096" cy="467" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
+<text x="1096" y="451" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
+51.3%
 </text>
 <text x="428" y="467" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="20.967741935483872" opacity="1" fill="#191919">
 LSTM on returns, gold only
 </text>
-<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="800,566 1246,566 "/>
-<circle cx="1023" cy="566" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
-<text x="1023" y="550" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
-51.7%
+<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="4" points="900,566 1240,566 "/>
+<circle cx="1070" cy="566" r="9" opacity="1" fill="#257DE0" stroke="none" stroke-width="1"/>
+<text x="1070" y="550" dy="-0.5ex" text-anchor="middle" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
+51.1%
 </text>
 <text x="428" y="566" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="20.967741935483872" opacity="1" fill="#191919">
 LSTM on returns, all markets

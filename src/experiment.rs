@@ -67,7 +67,7 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             window: 20,
-            first_test_year: 2016,
+            first_test_year: 2005,
             valid_days: 504,
             driver_lag: 1,
             seeds: 3,
