@@ -1,0 +1,33 @@
+[package]
+name = "gold-forecast"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Walk-forward evaluation of LSTM networks for gold price forecasting, in pure Rust"
+repository = "https://github.com/DanielBrisch/NeuralNetwork-GoldValue"
+publish = false
+
+[[bin]]
+name = "gold"
+path = "src/main.rs"
+
+[lib]
+name = "gold_forecast"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1.0"
+burn = { version = "0.22.1", default-features = false, features = ["std", "optim", "flex"] }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.6", features = ["derive"] }
+csv = "1.4"
+plotters = { version = "0.3.7", default-features = false, features = ["svg_backend", "chrono", "line_series"] }
+rand = "0.10"
+rayon = "1.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+ureq = "3.6"
+
+# Training is far too slow without any optimisation, so keep some of it in dev builds.
+[profile.dev]
+opt-level = 1

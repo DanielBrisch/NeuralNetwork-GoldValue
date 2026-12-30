@@ -1,0 +1,72 @@
+<svg width="1600" height="800" viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="1600" height="800" opacity="1" fill="#FFFFFF" stroke="none"/>
+<text x="40" y="28" dy="0.76em" text-anchor="start" font-family="sans-serif" font-size="30.64516129032258" opacity="1" fill="#191919">
+Why a close fit proves little
+</text>
+<text x="40" y="76" dy="0.76em" text-anchor="start" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#666666">
+Last 60 days of the test. The forecast is close to the previous day&apos;s price, so it follows one day late.
+</text>
+<polyline fill="none" opacity="1" stroke="#191919" stroke-width="5" points="40,134 74,134 "/>
+<text x="86" y="134" dy="0.5ex" text-anchor="start" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
+Actual price
+</text>
+<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="5" points="296,134 330,134 "/>
+<text x="342" y="134" dy="0.5ex" text-anchor="start" font-family="sans-serif" font-size="20.161290322580644" opacity="1" fill="#191919">
+Next-day forecast (LSTM on returns, all markets)
+</text>
+<text x="28" y="448" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="19.35483870967742" opacity="1" fill="#666666" transform="rotate(270, 28, 448)">
+USD / oz
+</text>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="138" y1="640" x2="1559" y2="640"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="138" y1="497" x2="1559" y2="497"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="138" y1="353" x2="1559" y2="353"/>
+<line opacity="1" stroke="#E6E6E6" stroke-width="1" x1="138" y1="210" x2="1559" y2="210"/>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="137,165 137,731 "/>
+<text x="128" y="640" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+3,600
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="132,640 137,640 "/>
+<text x="128" y="497" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+3,800
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="132,497 137,497 "/>
+<text x="128" y="353" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+4,000
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="132,353 137,353 "/>
+<text x="128" y="210" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+4,200
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="132,210 137,210 "/>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="138,732 1559,732 "/>
+<text x="187" y="742" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+05 Oct
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="187,732 187,737 "/>
+<text x="415" y="742" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+19 Oct
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="415,732 415,737 "/>
+<text x="644" y="742" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+02 Nov
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="644,732 644,737 "/>
+<text x="873" y="742" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+16 Nov
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="873,732 873,737 "/>
+<text x="1101" y="742" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+30 Nov
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1101,732 1101,737 "/>
+<text x="1330" y="742" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+14 Dec
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1330,732 1330,737 "/>
+<text x="1559" y="742" dy="0.76em" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#666666">
+28 Dec
+</text>
+<polyline fill="none" opacity="1" stroke="#E6E6E6" stroke-width="1" points="1559,732 1559,737 "/>
+<polyline fill="none" opacity="1" stroke="#191919" stroke-width="2" points="138,237 187,241 203,219 219,252 236,241 252,198 301,217 317,226 334,276 350,231 366,223 415,238 432,251 448,246 464,310 481,348 530,326 546,300 562,316 579,331 595,426 644,375 660,396 677,301 693,272 709,300 758,271 775,332 791,353 807,436 824,435 873,459 889,451 905,539 922,579 938,701 987,604 1003,668 1020,687 1052,612 1101,593 1118,621 1134,583 1150,518 1167,509 1216,508 1232,499 1248,496 1265,536 1281,537 1330,576 1346,541 1363,613 1379,544 1395,585 1444,615 1461,635 1477,627 1493,607 1559,638 "/>
+<polyline fill="none" opacity="1" stroke="#257DE0" stroke-width="2" points="138,204 187,233 203,237 219,215 236,248 252,236 301,196 317,214 334,223 350,272 366,225 415,221 432,237 448,249 464,244 481,306 530,341 546,322 562,298 579,314 595,329 644,422 660,369 677,387 693,296 709,267 758,297 775,269 791,330 807,350 824,433 873,434 889,457 905,443 922,533 938,568 987,694 1003,593 1020,662 1052,678 1101,606 1118,587 1134,614 1150,583 1167,520 1216,509 1232,508 1248,496 1265,497 1281,537 1330,535 1346,570 1363,536 1379,610 1395,544 1444,587 1461,616 1477,636 1493,629 1559,609 "/>
+</svg>
