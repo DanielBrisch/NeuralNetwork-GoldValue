@@ -9,49 +9,51 @@ use gold_forecast::{
     market, plots,
 };
 
-/// Forecast the gold price with LSTM networks and test them honestly.
 #[derive(Parser)]
 #[command(version, about)]
 struct Cli {
     #[command(subcommand)]
     command: Command,
-    /// Folder for downloaded market data.
-    #[arg(long, global = true, default_value = "data")]
+    #[arg(long, global = true, default_value = "data", help = "Folder for downloaded market data")]
     data: PathBuf,
-    /// Folder for forecasts and metrics.
-    #[arg(long, global = true, default_value = "results")]
+    #[arg(long, global = true, default_value = "results", help = "Folder for forecasts and metrics")]
     results: PathBuf,
 }
 
 #[derive(Subcommand)]
 enum Command {
-    /// Download daily prices from Yahoo Finance.
+    #[command(about = "Download daily prices from Yahoo Finance")]
     Fetch {
-        /// Last day to keep. Defaults to yesterday (UTC).
-        #[arg(long)]
+        #[arg(long, help = "Last day to keep. Defaults to yesterday (UTC)")]
         end: Option<NaiveDate>,
     },
-    /// Train and test every model year by year.
+    #[command(about = "Train and test every model year by year")]
     Evaluate(Training),
-    /// Draw the charts from saved results.
+    #[command(about = "Draw the charts from saved results")]
     Plot {
         #[arg(long, default_value = "charts")]
         out: PathBuf,
     },
-    /// Forecast the next trading day.
+    #[command(about = "Forecast the next trading day")]
     Predict(Training),
 }
 
 #[derive(Args)]
 struct Training {
-    /// Networks averaged per forecast.
-    #[arg(long, default_value_t = Config::default().seeds, value_parser = clap::value_parser!(u64).range(1..))]
+    #[arg(
+        long,
+        default_value_t = Config::default().seeds,
+        value_parser = clap::value_parser!(u64).range(1..),
+        help = "Networks averaged per forecast"
+    )]
     seeds: u64,
-    /// Days by which the other markets are delayed. Zero leaks later information.
-    #[arg(long, default_value_t = Config::default().driver_lag)]
+    #[arg(
+        long,
+        default_value_t = Config::default().driver_lag,
+        help = "Days by which the other markets are delayed. Zero leaks later information"
+    )]
     driver_lag: usize,
-    /// Networks trained at the same time. Defaults to half of the logical cores.
-    #[arg(long)]
+    #[arg(long, help = "Networks trained at the same time. Defaults to half of the logical cores")]
     jobs: Option<usize>,
 }
 

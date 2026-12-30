@@ -1,6 +1,3 @@
-//! Simple reference models. A network is only useful if it beats these.
-
-/// Ridge regression with an unpenalised intercept.
 #[derive(Debug, Clone)]
 pub struct Ridge {
     weights: Vec<f64>,
@@ -8,8 +5,6 @@ pub struct Ridge {
 }
 
 impl Ridge {
-    /// Fits on `train` with each penalty and keeps the one with the lowest `valid` error.
-    /// Inputs are expected to be standardised.
     pub fn fit_best(train: (&[Vec<f32>], &[f64]), valid: (&[Vec<f32>], &[f64])) -> Self {
         let (x, y) = train;
         let width = x[0].len();
@@ -46,7 +41,6 @@ impl Ridge {
     }
 }
 
-/// Solves `(gram + penalty * I) w = moment` by Cholesky, reading only the lower triangle.
 fn solve(gram: &[Vec<f64>], moment: &[f64], penalty: f64) -> Vec<f64> {
     let n = moment.len();
     let mut l = vec![vec![0.0; n]; n];

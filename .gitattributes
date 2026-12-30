@@ -1,4 +1,3 @@
 * text=auto
 *.svg -diff
-# Leave the old notebook out of the language statistics on GitHub.
 archive/** linguist-vendored

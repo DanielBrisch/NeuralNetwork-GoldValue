@@ -1,5 +1,3 @@
-//! LSTM network and its training loop, built on Burn.
-
 use std::sync::Mutex;
 
 use burn::{
@@ -15,7 +13,6 @@ use burn::{
 use rand::{SeedableRng, rngs::StdRng, seq::SliceRandom};
 use serde::{Deserialize, Serialize};
 
-/// Network size and training settings.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Settings {
     pub hidden: usize,
@@ -23,7 +20,6 @@ pub struct Settings {
     pub learning_rate: f64,
     pub weight_decay: f32,
     pub max_epochs: usize,
-    /// Epochs without a better validation loss before training stops.
     pub patience: usize,
 }
 
@@ -33,7 +29,6 @@ impl Default for Settings {
     }
 }
 
-/// Input windows, each flattened to `window * features` values, and their targets.
 #[derive(Debug, Clone)]
 pub struct Samples {
     pub x: Vec<Vec<f32>>,
@@ -54,7 +49,6 @@ impl Samples {
     }
 }
 
-/// One LSTM layer followed by a linear output.
 #[derive(Module, Debug)]
 pub struct Network {
     lstm: Lstm,
@@ -74,7 +68,6 @@ impl Network {
         self.output.forward(state.hidden)
     }
 
-    /// Forecasts every sample, ignoring its target.
     pub fn predict(&self, samples: &Samples) -> Vec<f32> {
         let device = Device::flex();
         let rows: Vec<usize> = (0..samples.x.len()).collect();
@@ -89,7 +82,6 @@ impl Network {
     }
 }
 
-/// Losses after one epoch.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 pub struct Epoch {
     pub epoch: usize,
@@ -97,11 +89,8 @@ pub struct Epoch {
     pub valid: f64,
 }
 
-/// Burn draws initial weights from a generator shared by all threads, so runs that train
-/// in parallel must take turns to stay reproducible.
 static INIT: Mutex<()> = Mutex::new(());
 
-/// Trains a network and returns its best version by validation loss.
 pub fn train(train: &Samples, valid: &Samples, settings: &Settings, seed: u64) -> (Network, Vec<Epoch>) {
     let device = Device::flex().autodiff();
     let features = train.x[0].len() / train.window;
@@ -109,7 +98,6 @@ pub fn train(train: &Samples, valid: &Samples, settings: &Settings, seed: u64) -
         let _guard = INIT.lock().unwrap();
         device.seed(seed);
         let model = Network::new(features, settings.hidden, &device);
-        // Weights are created on first use, so use them before releasing the lock.
         model.forward(train.inputs(&[0], &device)).into_data();
         model
     };
@@ -152,7 +140,6 @@ pub fn train(train: &Samples, valid: &Samples, settings: &Settings, seed: u64) -
 mod tests {
     use super::*;
 
-    /// The target is the last value of the window, which an LSTM learns easily.
     fn copy_task(n: usize, offset: usize) -> Samples {
         let value = |i: usize| ((i + offset) as f32 * 1.7).sin();
         let x: Vec<Vec<f32>> = (0..n).map(|i| (i..i + 5).map(value).collect()).collect();

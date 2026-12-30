@@ -1,31 +1,20 @@
-//! Forecast metrics and significance tests.
-
 use serde::{Deserialize, Serialize};
 
-/// Accuracy of a set of one-day-ahead return forecasts.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Metrics {
     pub model: String,
     pub days: usize,
-    /// Price errors in dollars and percent.
     pub mae_usd: f64,
     pub rmse_usd: f64,
     pub mape: f64,
-    /// Root mean squared error of the log return, in percent.
     pub rmse_return: f64,
-    /// Out-of-sample R² against the "no change" forecast, in percent. Above zero is better.
     pub r2_oos: f64,
-    /// Share of days with the right direction, in percent. `None` for "no change".
     pub direction: Option<f64>,
-    /// 95% interval for `direction`.
     pub direction_ci: Option<(f64, f64)>,
-    /// Diebold-Mariano statistic against "no change". Negative favours the model.
     pub dm_stat: Option<f64>,
     pub dm_p: Option<f64>,
 }
 
-/// Scores forecasts. `today` is the price at the forecast origin; `actual` and `forecast`
-/// are log returns to the next day.
 pub fn evaluate(model: &str, today: &[f64], actual: &[f64], forecast: &[f64]) -> Metrics {
     let n = actual.len() as f64;
     let mean = |f: &dyn Fn(usize) -> f64| (0..actual.len()).map(f).sum::<f64>() / n;
@@ -34,7 +23,6 @@ pub fn evaluate(model: &str, today: &[f64], actual: &[f64], forecast: &[f64]) ->
     let mse_naive = mean(&|i| actual[i].powi(2));
 
     let has_view = forecast.iter().any(|f| *f != 0.0);
-    // Unchanged days have no direction to get right.
     let moved: Vec<usize> = (0..actual.len()).filter(|&i| actual[i] != 0.0).collect();
     let hits = moved.iter().filter(|&&i| forecast[i] * actual[i] > 0.0).count();
     let dm = has_view.then(|| {
@@ -60,8 +48,6 @@ pub fn evaluate(model: &str, today: &[f64], actual: &[f64], forecast: &[f64]) ->
     }
 }
 
-/// Diebold-Mariano test on a loss difference: the statistic and its two-sided p-value.
-/// Uses a Newey-West variance with five lags, since volatility clusters.
 pub fn diebold_mariano(diff: &[f64]) -> (f64, f64) {
     const LAGS: usize = 5;
     let n = diff.len() as f64;
@@ -73,7 +59,6 @@ pub fn diebold_mariano(diff: &[f64]) -> (f64, f64) {
     (stat, 2.0 * (1.0 - normal_cdf(stat.abs())))
 }
 
-/// 95% Wilson interval for a proportion.
 pub fn wilson(hits: usize, total: usize) -> (f64, f64) {
     const Z: f64 = 1.959964;
     let (n, p) = (total as f64, hits as f64 / total as f64);
@@ -83,7 +68,6 @@ pub fn wilson(hits: usize, total: usize) -> (f64, f64) {
     (centre - half, centre + half)
 }
 
-/// Standard normal CDF (Abramowitz and Stegun 26.2.17, error below 7.5e-8).
 pub fn normal_cdf(x: f64) -> f64 {
     let t = 1.0 / (1.0 + 0.231_641_9 * x.abs());
     let poly =
@@ -92,7 +76,6 @@ pub fn normal_cdf(x: f64) -> f64 {
     if x >= 0.0 { 1.0 - tail } else { tail }
 }
 
-/// Pearson correlation.
 pub fn correlation(a: &[f64], b: &[f64]) -> f64 {
     let n = a.len() as f64;
     let (ma, mb) = (a.iter().sum::<f64>() / n, b.iter().sum::<f64>() / n);

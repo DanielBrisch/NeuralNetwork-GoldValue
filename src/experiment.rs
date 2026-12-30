@@ -1,5 +1,3 @@
-//! The walk-forward experiment: which models run, on what, and how results are stored.
-
 use std::{collections::BTreeMap, fs, path::Path};
 
 use anyhow::{Context, Result};
@@ -16,17 +14,11 @@ use crate::{
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Model {
-    /// Tomorrow's price equals today's.
     NoChange,
-    /// Tomorrow's return equals the average past return.
     Drift,
-    /// Ridge regression on the same inputs as [`Model::LstmMarkets`].
     Linear,
-    /// LSTM on the scaled price itself, as in the 2023 notebook.
     LstmPrice,
-    /// LSTM on returns, with gold features only.
     LstmGold,
-    /// LSTM on returns, with gold and the other markets.
     LstmMarkets,
 }
 
@@ -63,13 +55,10 @@ impl Model {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Config {
-    /// Days of history the models see.
     pub window: usize,
     pub first_test_year: i32,
     pub valid_days: usize,
-    /// Days by which the other markets are delayed. See [`Dataset::build`].
     pub driver_lag: usize,
-    /// Networks trained per forecast, whose outputs are averaged.
     pub seeds: u64,
     pub network: Settings,
 }
@@ -91,7 +80,6 @@ fn windows(rows: &[Vec<f32>], origins: &[usize], window: usize) -> Vec<Vec<f32>>
     origins.iter().map(|&t| rows[t + 1 - window..=t].concat()).collect()
 }
 
-/// Fits one model on a fold and forecasts the log return after each test day.
 fn fit_predict(model: Model, data: &Dataset, fold: &Fold, config: &Config, seed: u64) -> (Vec<f64>, Vec<Epoch>) {
     let last_train = *fold.train.last().expect("the training split is not empty");
     let returns = |origins: &[usize]| origins.iter().map(|&t| data.target(t)).collect::<Vec<_>>();
@@ -99,7 +87,6 @@ fn fit_predict(model: Model, data: &Dataset, fold: &Fold, config: &Config, seed:
     let mean = train_returns.iter().sum::<f64>() / train_returns.len() as f64;
     let std = (train_returns.iter().map(|r| (r - mean).powi(2)).sum::<f64>() / train_returns.len() as f64).sqrt();
 
-    // Every scale below comes from rows up to the last training day.
     let scaled = |columns: usize| -> Vec<Vec<f32>> {
         let rows: Vec<Vec<f64>> = data.features.iter().map(|r| r[..columns].to_vec()).collect();
         let scaler = Scaler::fit(&rows[..=last_train]);
@@ -155,7 +142,6 @@ fn fit_predict(model: Model, data: &Dataset, fold: &Fold, config: &Config, seed:
     }
 }
 
-/// One line of a training curve.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CurvePoint {
     pub model: String,
@@ -166,27 +152,20 @@ pub struct CurvePoint {
     pub valid: f64,
 }
 
-/// Everything the charts and the README need.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Report {
     pub config: Config,
     pub data_start: NaiveDate,
     pub data_end: NaiveDate,
     pub metrics: Vec<Metrics>,
-    /// Out-of-sample R² of each seed alone, to show how much luck is involved.
     pub r2_by_seed: BTreeMap<String, Vec<f64>>,
 }
 
-/// Out-of-sample forecasts, aligned by day.
 #[derive(Debug, Clone, Default)]
 pub struct Forecasts {
-    /// Day being forecast.
     pub dates: Vec<NaiveDate>,
-    /// Price on the day before, when the forecast is made.
     pub today: Vec<f64>,
-    /// Log return that happened.
     pub actual: Vec<f64>,
-    /// Log return forecast by each model.
     pub by_model: BTreeMap<Model, Vec<f64>>,
 }
 
@@ -194,7 +173,6 @@ fn average(runs: &[Vec<f64>]) -> Vec<f64> {
     (0..runs[0].len()).map(|i| runs.iter().map(|r| r[i]).sum::<f64>() / runs.len() as f64).collect()
 }
 
-/// Runs every model over every fold.
 pub fn run(data: &Dataset, config: &Config) -> Result<(Report, Forecasts, Vec<CurvePoint>)> {
     let folds = yearly_folds(data, config.first_test_year, config.window, config.valid_days)?;
     let origins: Vec<usize> = folds.iter().flat_map(|f| f.test.iter().copied()).collect();
@@ -212,7 +190,6 @@ pub fn run(data: &Dataset, config: &Config) -> Result<(Report, Forecasts, Vec<Cu
         }
     }
     println!("{} folds, {} fits", folds.len(), jobs.len());
-    // `collect` keeps the job order: by model, then seed, then fold.
     let results: Vec<_> = jobs
         .par_iter()
         .map(|&(model, seed, fold)| {
@@ -266,7 +243,6 @@ pub fn run(data: &Dataset, config: &Config) -> Result<(Report, Forecasts, Vec<Cu
     Ok((report, forecasts, curves))
 }
 
-/// Forecasts the trading day after the last one in the data: the log return of each model.
 pub fn forecast_next(data: &Dataset, config: &Config) -> Vec<(Model, f64)> {
     let origins: Vec<usize> = (config.window - 1..data.len() - 1).collect();
     let (train, valid) = origins.split_at(origins.len() - config.valid_days);
@@ -364,7 +340,6 @@ mod tests {
         assert!((loaded.by_model[&Model::Linear][5] - forecasts.by_model[&Model::Linear][5]).abs() < 1e-7);
     }
 
-    /// Changing prices after the training period must not change what was learned from it.
     #[test]
     fn forecasts_do_not_depend_on_later_prices() {
         let (data, config) = small();

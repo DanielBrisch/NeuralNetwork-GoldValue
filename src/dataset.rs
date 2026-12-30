@@ -1,5 +1,3 @@
-//! Features, targets and time-ordered splits.
-
 use std::path::Path;
 
 use anyhow::{Result, ensure};
@@ -7,26 +5,19 @@ use chrono::{Datelike, NaiveDate};
 
 use crate::market::{self, Bar, DRIVERS, GOLD};
 
-/// Trading days of history needed before the slowest feature is defined.
 const WARMUP: usize = 21;
 
-/// How many of the leading feature columns come from gold alone.
 pub const GOLD_FEATURES: usize = 5;
 
-/// Daily table aligned on gold's trading days.
 #[derive(Debug, Clone)]
 pub struct Dataset {
     pub dates: Vec<NaiveDate>,
-    /// Gold closing price.
     pub close: Vec<f64>,
-    /// `features[day][column]`; the first [`GOLD_FEATURES`] columns use gold only.
     pub features: Vec<Vec<f64>>,
     pub names: Vec<String>,
-    /// Same-day moves of gold followed by each driver, for descriptive charts only.
     pub moves: Vec<Vec<f64>>,
 }
 
-/// Last known close on or before each date. `None` until the series starts.
 fn align(bars: &[Bar], dates: &[NaiveDate]) -> Vec<Option<f64>> {
     let mut next = 0;
     let mut last = None;
@@ -34,7 +25,6 @@ fn align(bars: &[Bar], dates: &[NaiveDate]) -> Vec<Option<f64>> {
         .iter()
         .map(|date| {
             while next < bars.len() && bars[next].date <= *date {
-                // WTI closed below zero in April 2020, where log returns are undefined.
                 if bars[next].close > 0.0 {
                     last = Some(bars[next].close);
                 }
@@ -52,23 +42,16 @@ fn mean_std(x: &[f64]) -> (f64, f64) {
 }
 
 impl Dataset {
-    /// Loads cached data. `driver_lag` delays the other markets by that many days.
     pub fn load(dir: &Path, driver_lag: usize) -> Result<Self> {
         let gold = market::load(dir, GOLD)?;
         let drivers = DRIVERS.iter().map(|&a| Ok((a.id, market::load(dir, a)?))).collect::<Result<Vec<_>>>()?;
         Self::build(&gold, &drivers, driver_lag)
     }
 
-    /// Builds the table.
-    ///
-    /// Gold's daily close is set early in the afternoon, New York time, while stocks,
-    /// oil and the dollar trade for hours longer. Their same-day close therefore holds
-    /// information from *after* the gold close, so experiments use `driver_lag = 1`.
     pub fn build(gold: &[Bar], drivers: &[(&str, Vec<Bar>)], driver_lag: usize) -> Result<Self> {
         let all_dates: Vec<_> = gold.iter().map(|b| b.date).collect();
         let aligned: Vec<_> = drivers.iter().map(|(_, bars)| align(bars, &all_dates)).collect();
 
-        // Start when every driver has the history that its first feature needs.
         let first_known =
             aligned.iter().map(|s| s.iter().position(Option::is_some).unwrap_or(gold.len())).max().unwrap_or(0);
         let start = WARMUP.max(first_known + 1 + driver_lag);
@@ -79,7 +62,6 @@ impl Dataset {
         names.extend(drivers.iter().map(|(id, _)| format!("{id}_move")));
 
         let ret = |i: usize| (gold[i].close / gold[i - 1].close).ln();
-        // A yield is already a rate, so its move is a plain difference.
         let driver_move = |k: usize, i: usize| {
             let (now, before) = (aligned[k][i].unwrap(), aligned[k][i - 1].unwrap());
             if drivers[k].0 == "yield10y" { now - before } else { (now / before).ln() }
@@ -115,13 +97,11 @@ impl Dataset {
         self.dates.is_empty()
     }
 
-    /// Log return from day `t` to day `t + 1`, which is what the models forecast on day `t`.
     pub fn target(&self, t: usize) -> f64 {
         (self.close[t + 1] / self.close[t]).ln()
     }
 }
 
-/// Forecast origins (day indices) for one walk-forward step.
 #[derive(Debug, Clone)]
 pub struct Fold {
     pub label: String,
@@ -130,11 +110,6 @@ pub struct Fold {
     pub test: Vec<usize>,
 }
 
-/// One fold per calendar year: everything before the year is used for fitting, with its
-/// last `valid_days` held out for early stopping, and the year itself is the test.
-///
-/// Samples are assigned by the date being *forecast*, so no training target falls in a
-/// later split.
 pub fn yearly_folds(data: &Dataset, first_year: i32, window: usize, valid_days: usize) -> Result<Vec<Fold>> {
     let origins: Vec<usize> = (window - 1..data.len().saturating_sub(1)).collect();
     let year = |t: usize| data.dates[t + 1].year();
@@ -154,7 +129,6 @@ pub fn yearly_folds(data: &Dataset, first_year: i32, window: usize, valid_days: 
     Ok(folds)
 }
 
-/// Per-column mean and standard deviation, fitted on training rows only.
 #[derive(Debug, Clone)]
 pub struct Scaler {
     columns: Vec<(f64, f64)>,
@@ -171,7 +145,6 @@ impl Scaler {
         Self { columns }
     }
 
-    /// Standardises a row, limiting extreme values to five standard deviations.
     pub fn transform(&self, row: &[f64]) -> Vec<f32> {
         row.iter().zip(&self.columns).map(|(v, (mean, std))| ((v - mean) / std).clamp(-5.0, 5.0) as f32).collect()
     }
@@ -181,7 +154,6 @@ impl Scaler {
 pub(crate) mod tests {
     use super::*;
 
-    /// Deterministic, wiggly series that starts in January 2010.
     pub(crate) fn bars(n: usize, phase: f64) -> Vec<Bar> {
         let start = NaiveDate::from_ymd_opt(2010, 1, 1).unwrap();
         (0..n)

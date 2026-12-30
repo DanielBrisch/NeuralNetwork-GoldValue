@@ -1,5 +1,3 @@
-//! Downloading and caching daily market data from Yahoo Finance.
-
 use std::{fs, path::Path, time::Duration};
 
 use anyhow::{Context, Result, ensure};
@@ -7,20 +5,15 @@ use chrono::{DateTime, NaiveDate, Utc};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 
-/// A market series used by the project.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Asset {
-    /// Yahoo Finance symbol.
     pub symbol: &'static str,
-    /// Name used for cache files and feature columns.
     pub id: &'static str,
-    /// Name shown in charts.
     pub label: &'static str,
 }
 
 pub const GOLD: Asset = Asset { symbol: "GC=F", id: "gold", label: "Gold futures (USD/oz)" };
 
-/// Markets that are usually linked to gold.
 pub const DRIVERS: [Asset; 7] = [
     Asset { symbol: "SI=F", id: "silver", label: "Silver futures (USD/oz)" },
     Asset { symbol: "HG=F", id: "copper", label: "Copper futures (USD/lb)" },
@@ -31,7 +24,6 @@ pub const DRIVERS: [Asset; 7] = [
     Asset { symbol: "^VIX", id: "vix", label: "VIX volatility index" },
 ];
 
-/// One daily bar. Days without a closing price are dropped on download.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct Bar {
     pub date: NaiveDate,
@@ -64,7 +56,6 @@ struct Quote {
     close: Vec<Option<f64>>,
 }
 
-/// Parses a Yahoo chart response, keeping only complete bars dated `end` or earlier.
 fn parse(json: &str, end: NaiveDate) -> Result<Vec<Bar>> {
     let response: Response = serde_json::from_str(json)?;
     let series = response.chart.result.and_then(|r| r.into_iter().next()).context("the response has no data")?;
@@ -82,7 +73,6 @@ fn parse(json: &str, end: NaiveDate) -> Result<Vec<Bar>> {
             continue;
         }
         let bar = Bar { date, high: *high, low: *low, close: *close };
-        // Yahoo may repeat the most recent day; the later entry is the fresher one.
         match bars.last_mut() {
             Some(last) if last.date == date => *last = bar,
             _ => bars.push(bar),
@@ -106,9 +96,6 @@ fn download(agent: &ureq::Agent, asset: Asset, end: NaiveDate) -> Result<Vec<Bar
     parse(&body, end)
 }
 
-/// Downloads every series into `dir`, one CSV per asset.
-///
-/// The current UTC day is always left out, because its bar is still changing.
 pub fn fetch_all(dir: &Path, end: Option<NaiveDate>) -> Result<()> {
     let yesterday = Utc::now().date_naive().pred_opt().unwrap();
     let end = end.map_or(yesterday, |d| d.min(yesterday));
@@ -128,7 +115,6 @@ pub fn fetch_all(dir: &Path, end: Option<NaiveDate>) -> Result<()> {
     })
 }
 
-/// Reads a cached series.
 pub fn load(dir: &Path, asset: Asset) -> Result<Vec<Bar>> {
     let path = dir.join(format!("{}.csv", asset.id));
     csv::Reader::from_path(&path)
@@ -144,7 +130,6 @@ mod tests {
 
     #[test]
     fn parse_drops_gaps_future_days_and_duplicates() {
-        // 2024-01-01, 2024-01-02 (no close), 2024-01-03 twice, 2024-01-04 (after `end`).
         let json = r#"{"chart":{"result":[{"timestamp":[1704085200,1704171600,1704258000,1704290000,1704344400],
             "indicators":{"quote":[{"high":[2,2,2,3,2],"low":[1,1,1,1,1],"close":[1.5,null,1.6,1.7,1.8]}]}}]}}"#;
         let bars = parse(json, NaiveDate::from_ymd_opt(2024, 1, 3).unwrap()).unwrap();

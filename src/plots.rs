@@ -1,5 +1,3 @@
-//! Charts for the README, drawn from saved results.
-
 use std::{fs, ops::Range, path::Path};
 
 use anyhow::{Context, Result};
@@ -27,7 +25,6 @@ const AQUA: RGBColor = RGBColor(0, 184, 148);
 const VIOLET: RGBColor = RGBColor(106, 76, 226);
 const FONT: &str = "sans-serif";
 
-/// Each model keeps its colour in every chart.
 fn color(model: Model) -> RGBColor {
     match model {
         Model::NoChange | Model::Drift => MUTED,
@@ -55,7 +52,6 @@ fn anchored(size: i32, color: RGBColor, h: HPos, v: VPos) -> TextStyle<'static> 
     text(size, color).pos(Pos::new(h, v))
 }
 
-/// Draws the title, subtitle and legend, and returns the space left for the plot.
 fn canvas<'a>(
     path: &'a Path,
     size: (u32, u32),
@@ -71,7 +67,6 @@ fn canvas<'a>(
     for (label, color) in legend {
         root.draw(&PathElement::new([(x, 134), (x + 34, 134)], color.stroke_width(5)))?;
         root.draw(&Text::new(label.to_string(), (x + 46, 134), anchored(25, INK, HPos::Left, VPos::Center)))?;
-        // Text width is only estimated here, so leave a generous gap.
         x += 100 + 13 * label.chars().count() as i32;
     }
     Ok(root.margin(if legend.is_empty() { 120 } else { 165 }, 24, 28, 40))
@@ -81,7 +76,6 @@ fn legend(lines: &[Line]) -> Vec<(&'static str, RGBColor)> {
     lines.iter().map(|l| (l.label, l.color)).collect()
 }
 
-/// Axis ticks: 1 January of evenly spaced years, or every other Monday for short periods.
 fn ticks(first: NaiveDate, last: NaiveDate) -> Vec<NaiveDate> {
     let years = last.year() - first.year();
     if years < 2 {
@@ -100,14 +94,12 @@ fn ticks(first: NaiveDate, last: NaiveDate) -> Vec<NaiveDate> {
         .collect()
 }
 
-/// Smallest range that holds every value, with some padding.
 fn span<'a>(values: impl Iterator<Item = &'a f64>) -> Range<f64> {
     let (low, high) = values.fold((f64::INFINITY, f64::NEG_INFINITY), |(l, h), &v| (l.min(v), h.max(v)));
     let pad = ((high - low) * 0.06).max(1e-9);
     low - pad..high + pad
 }
 
-/// Line chart over time. `band` shades a period and `zero` draws a reference line there.
 fn time_chart(
     area: &Area,
     lines: &[Line],
@@ -151,7 +143,6 @@ fn time_chart(
     Ok(())
 }
 
-/// Axis number with thousands separators and only the decimals it needs.
 fn number(v: f64) -> String {
     if v.abs() < 1000.0 {
         let s = format!("{v:.3}");
@@ -169,7 +160,6 @@ fn number(v: f64) -> String {
     if v < 0.0 { format!("-{out}") } else { out }
 }
 
-/// Prices implied by return forecasts.
 fn prices(forecasts: &Forecasts, returns: &[f64]) -> Points {
     (0..returns.len()).map(|i| (forecasts.dates[i], forecasts.today[i] * returns[i].exp())).collect()
 }
@@ -201,7 +191,6 @@ fn markets(path: &Path, data_dir: &Path) -> Result<()> {
     Ok(area.present()?)
 }
 
-/// Blue to white to orange, for values from -1 to 1.
 fn diverging(v: f64) -> RGBColor {
     let pole = if v < 0.0 { ORANGE } else { BLUE };
     let mix = |p: u8| (242.0 + (p as f64 - 242.0) * v.abs().min(1.0)) as u8;
@@ -471,7 +460,6 @@ fn training_curve(path: &Path, curves: &[CurvePoint]) -> Result<()> {
     Ok(area.present()?)
 }
 
-/// Draws every chart into `out`.
 pub fn draw_all(
     out: &Path,
     data_dir: &Path,
